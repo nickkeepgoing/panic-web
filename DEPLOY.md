@@ -83,7 +83,7 @@ where id = (select id from auth.users where email = 'you@example.com');
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
-   - `GEMINI_API_KEY` (ถ้ามี — ไม่ใส่ระบบก็ทำงาน แค่เหตุผลจะเป็นข้อความสำเร็จรูป)
+   - `GEMINI_API_KEY` (ถ้ามี — ไม่ใส่หน้า /ask ก็ทำงาน แต่จะจับคู่ด้วยคำแทน AI)
 4. กด **Deploy** รอประมาณ 2 นาที
 5. ได้ URL มาแล้ว **กลับไปแก้ที่ Supabase**:
    - **Authentication → URL Configuration → Site URL** = `https://ชื่อโปรเจกต์.vercel.app`

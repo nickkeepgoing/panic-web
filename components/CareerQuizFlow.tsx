@@ -168,7 +168,7 @@ export function CareerQuizFlow({ careers, projects, initialSessionId }: Props) {
               trackEvent(sessionId, 'CAREER_TEST_START');
               setState('quiz');
             }}
-            className="rounded-lg bg-brand px-10 py-3.5 font-display text-lg font-semibold text-white transition-colors duration-200 hover:bg-brand-deep"
+            className="rounded-lg bg-brand px-10 py-3.5 font-display text-lg font-semibold text-white transition-colors duration-200 hover:bg-brand-press"
           >
             เริ่มค้นหาตัวเอง
           </button>
@@ -253,7 +253,7 @@ export function CareerQuizFlow({ careers, projects, initialSessionId }: Props) {
           <legend
             ref={headingRef}
             tabIndex={-1}
-            className="font-display text-xl font-bold text-ink focus:outline-none sm:text-2xl"
+            className="mb-3 font-display text-xl font-bold leading-snug text-ink focus:outline-none sm:text-2xl"
           >
             {question.question}
           </legend>
@@ -306,7 +306,7 @@ export function CareerQuizFlow({ careers, projects, initialSessionId }: Props) {
           <button
             type="button"
             onClick={next}
-            className="ml-auto inline-flex min-h-[44px] items-center justify-center rounded-lg bg-brand px-6 font-medium text-white transition-colors hover:bg-brand-deep"
+            className="ml-auto inline-flex min-h-[44px] items-center justify-center rounded-lg bg-brand px-6 font-medium text-white transition-colors hover:bg-brand-press"
           >
             {step + 1 < CAREER_QUIZ.length ? 'ถัดไป' : 'ดูผลลัพธ์'}
           </button>
@@ -349,7 +349,7 @@ export function CareerQuizFlow({ careers, projects, initialSessionId }: Props) {
   return (
     <div className="flex flex-col gap-10">
       {/* ─── Header ─── */}
-      <header className="grid-paper rounded-card border border-line bg-surface px-6 py-8 sm:px-8">
+      <header className="rounded-card border border-line bg-surface px-6 py-8 sm:px-8">
         <div className="flex flex-col gap-4">
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-brand-light px-3 py-1 text-sm font-medium text-brand-deep">
             <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden />

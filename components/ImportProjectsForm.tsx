@@ -93,7 +93,7 @@ export function ImportProjectsForm() {
         type="button"
         onClick={submit}
         disabled={busy}
-        className="w-fit rounded-lg bg-brand px-6 py-3 font-medium text-white hover:bg-brand-deep disabled:opacity-60"
+        className="w-fit rounded-lg bg-brand px-6 py-3 font-medium text-white hover:bg-brand-press disabled:opacity-60"
       >
         {busy ? 'กำลังนำเข้า…' : 'นำเข้าโครงงาน'}
       </button>

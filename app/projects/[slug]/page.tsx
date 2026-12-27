@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getProject } from '@/lib/data';
 import { DIFFICULTY_TH, budgetLabel, gradeLabel, priceLabel } from '@/lib/types';
 import { categoryStyle } from '@/lib/categories';
+import { splitTitle } from '@/lib/title';
 import { SaveButton } from '@/components/SaveButton';
 import { hasSupabase } from '@/lib/supabase/config';
 import { anonClient } from '@/lib/supabase/server';
@@ -30,6 +31,7 @@ export default async function ProjectPage({ params }: { params: { slug: string }
     }
   }
   const c = categoryStyle(project.category);
+  const { title, school } = splitTitle(project.title);
 
   const meta = [
     { label: 'ความยาก', value: DIFFICULTY_TH[project.difficulty] },
@@ -66,7 +68,8 @@ export default async function ProjectPage({ params }: { params: { slug: string }
             </Link>
             <Link href="/projects" className="text-muted hover:text-brand-deep">กลับไปคลังโครงงาน</Link>
           </div>
-          <h1 className="max-w-3xl font-display text-3xl font-bold text-ink sm:text-4xl">{project.title}</h1>
+          <h1 className="max-w-3xl font-display text-2xl font-bold text-ink sm:text-3xl">{title}</h1>
+          {school && <p className="font-medium text-muted">{school}</p>}
           <p className="max-w-prose text-muted">{project.summary}</p>
           <SaveButton projectId={project.id} />
         </div>

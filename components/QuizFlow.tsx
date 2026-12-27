@@ -45,7 +45,7 @@ export function QuizFlow({ projects }: { projects: Project[] }) {
           <button
             type="button"
             onClick={() => setStarted(true)}
-            className="rounded-lg bg-brand px-10 py-3.5 font-display text-lg font-semibold text-white hover:bg-brand-deep"
+            className="rounded-lg bg-brand px-10 py-3.5 font-display text-lg font-semibold text-white hover:bg-brand-press"
           >
             เริ่มทำแบบทดสอบ
           </button>
@@ -135,11 +135,11 @@ export function QuizFlow({ projects }: { projects: Project[] }) {
         <legend
           ref={headingRef}
           tabIndex={-1}
-          className="font-display text-2xl font-bold text-ink outline-none sm:text-3xl"
+          className="mb-3 font-display text-2xl font-bold leading-snug text-ink outline-none sm:text-3xl"
         >
           {question.question}
         </legend>
-        {question.helper && <p id={helperId} className="-mt-1 text-sm text-muted">{question.helper}</p>}
+        {question.helper && <p id={helperId} className="text-sm text-muted">{question.helper}</p>}
 
         <div className="grid gap-3 sm:grid-cols-2">
           {question.options.map((o) => (
@@ -182,7 +182,7 @@ export function QuizFlow({ projects }: { projects: Project[] }) {
         )}
         <button
           type="submit"
-          className="ml-auto inline-flex min-h-[44px] items-center rounded-lg bg-brand px-6 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-deep"
+          className="ml-auto inline-flex min-h-[44px] items-center rounded-lg bg-brand px-6 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-press"
         >
           {step + 1 === QUIZ.length ? 'ดูผลลัพธ์' : 'ข้อถัดไป'}
         </button>
@@ -202,10 +202,9 @@ function QuizResult({
 }) {
   // ทุกอย่างคำนวณในเครื่อง เร็วและได้ผลเดิมทุกครั้ง ไม่ต้องพึ่ง network
   const profile = useMemo(() => scoreQuiz(answers), [answers]);
-  const recs = useMemo(() => recommend(profile, projects, 6), [profile, projects]);
-  const best = recs[0];
-  const rest = recs.slice(1);
-  const weak = !!best && best.overall < 55;
+  const { matches, near } = useMemo(() => recommend(profile, projects, 6), [profile, projects]);
+  const over = matches.length === 0;
+  const [best, ...rest] = over ? near : matches;
 
   // ผลลัพธ์คำนวณเสร็จทันที แต่โชว์หน้า "กำลังคำนวณ" สั้น ๆ ให้ผู้ใช้รู้สึกว่าระบบ
   // กำลังวิเคราะห์คำตอบจริง (แถบ/แท่งจะหยุดนิ่งเองถ้าผู้ใช้ตั้งค่าลดการเคลื่อนไหว)
@@ -236,25 +235,25 @@ function QuizResult({
             ))}
           </ul>
           <p className="text-sm text-muted">
-            ข้อจำกัด: งบไม่เกิน {profile.budgetMax === 99999 ? 'ไม่จำกัด' : `${profile.budgetMax.toLocaleString('th-TH')} บาท`}
-            {' · '}เวลาไม่เกิน {profile.weeksMax === 99 ? 'ไม่จำกัด' : `${profile.weeksMax} สัปดาห์`}
+            ข้อจำกัด: งบ{profile.budgetMax === 99999 ? 'ไม่จำกัด' : `ไม่เกิน ${profile.budgetMax.toLocaleString('th-TH')} บาท`}
+            {' · '}เวลา{profile.weeksMax === 99 ? 'ไม่จำกัด' : `ไม่เกิน ${profile.weeksMax} สัปดาห์`}
           </p>
         </div>
       </section>
 
       {!best ? (
         <div className="rounded-card border border-line bg-surface p-6">
-          <p className="text-ink">ยังไม่มีโครงงานในคลังให้จับคู่</p>
+          <p className="text-ink">ยังไม่มีโครงงานสำหรับระดับชั้นนี้</p>
           <p className="mt-1 text-sm text-muted">ลองกลับมาใหม่เมื่อมีการเพิ่มโครงงาน</p>
         </div>
       ) : (
         <>
-          {/* กรณีไม่มีเรื่องที่ตรงเป๊ะ ไม่ขึ้นหน้าว่าง แต่บอกให้ย่อขอบเขตแทน */}
-          {weak && (
+          {/* ไม่มีเรื่องที่ผ่านเงื่อนไข ต้องบอกตรง ๆ ว่ารายการด้านล่างเกินงบหรือเวลา */}
+          {over && (
             <div className="rounded-card border border-engr/40 bg-engr/5 p-5">
-              <p className="font-display font-semibold text-ink">ยังไม่มีเรื่องที่ตรงเป๊ะกับข้อจำกัดของคุณ</p>
+              <p className="font-display font-semibold text-ink">ไม่มีโครงงานที่อยู่ในงบและเวลาของคุณ</p>
               <p className="mt-1 text-sm text-muted">
-                แต่เรื่องด้านล่างปรับให้ทำได้จริงด้วยการย่อขอบเขตลง ดูข้อเสนอในการ์ดแต่ละใบได้เลย
+                เรื่องด้านล่างเกินงบหรือเวลาที่ตอบไว้ แสดงไว้เป็นตัวเลือกใกล้เคียงเท่านั้น
               </p>
             </div>
           )}
@@ -267,7 +266,7 @@ function QuizResult({
                   <path d="M8.5 12.5 7 21l5-3 5 3-1.5-8.5" />
                 </svg>
               </span>
-              <h2 className="font-display text-2xl font-bold text-ink">โครงงานที่ตรงกับคุณมากที่สุด</h2>
+              <h2 className="font-display text-2xl font-bold text-ink">{over ? 'ตัวเลือกใกล้เคียงที่สุด' : 'โครงงานที่ตรงกับคุณมากที่สุด'}</h2>
             </div>
             <BestCard rec={best} />
           </section>
@@ -295,7 +294,7 @@ function QuizResult({
         >
           ทำแบบทดสอบใหม่
         </button>
-        <Link href="/projects" className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-deep">
+        <Link href="/projects" className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-press">
           ไล่ดูคลังทั้งหมด
         </Link>
       </div>
@@ -402,7 +401,7 @@ function BestCard({ rec }: { rec: Recommendation }) {
 
       <Link
         href={`/projects/${p.slug}`}
-        className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-brand px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-deep sm:w-fit"
+        className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-brand px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-press sm:w-fit"
       >
         ดูรายละเอียดโครงงาน
       </Link>
@@ -429,7 +428,7 @@ function OtherCard({ rec }: { rec: Recommendation }) {
             sizes="96px"
           />
         ) : (
-          <span className="block h-full w-full bg-gradient-to-br from-brand to-brand-deep" aria-hidden />
+          <span className="block h-full w-full bg-gradient-to-br from-brand to-brand-press" aria-hidden />
         )}
         <span className="absolute left-1.5 top-1.5 rounded-md bg-white/95 px-1.5 py-0.5 text-xs font-bold text-brand-deep shadow-sm">
           {rec.overall}%

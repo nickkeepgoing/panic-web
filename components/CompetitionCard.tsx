@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { FollowButton } from '@/components/FollowButton';
 import { daysLeft, type Competition } from '@/lib/types';
 
 /**
@@ -41,7 +42,7 @@ export function CompetitionCard({ competition }: { competition: Competition }) {
           />
         ) : (
           <div
-            className="grid h-full w-full place-items-center bg-gradient-to-br from-brand to-brand-deep p-4 text-center"
+            className="grid h-full w-full place-items-center bg-gradient-to-br from-brand to-brand-press p-4 text-center"
             aria-hidden
           >
             <span className="font-display text-lg font-bold leading-snug text-white">{competition.name}</span>
@@ -70,12 +71,13 @@ export function CompetitionCard({ competition }: { competition: Competition }) {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-brand px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-deep"
+            className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-brand px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-press"
           >
             รายละเอียดและสมัคร
             <span className="sr-only"> (เปิดในแท็บใหม่)</span>
           </a>
         )}
+        {!closed && <FollowButton competitionId={competition.id} />}
       </div>
     </article>
   );
