@@ -35,7 +35,7 @@ export function AdminNav({
               className={`inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap rounded-lg px-3.5 text-sm transition-colors duration-200 ${
                 active
                   ? 'bg-brand-light font-medium text-brand-deep'
-                  : 'text-muted hover:bg-brand-light/60 hover:text-brand-deep'
+                  : 'text-muted hover:bg-brand-light hover:text-brand-deep'
               }`}
             >
               {n.label}

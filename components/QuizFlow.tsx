@@ -145,7 +145,7 @@ export function QuizFlow({ projects }: { projects: Project[] }) {
           {question.options.map((o) => (
             <label
               key={o.id}
-              className="flex cursor-pointer items-start gap-3 rounded-card border border-line bg-surface p-4 transition-colors duration-200 hover:border-brand hover:bg-brand-light/40 has-[:checked]:border-brand has-[:checked]:bg-brand-light has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand"
+              className="flex cursor-pointer items-start gap-3 rounded-card border border-line bg-surface p-4 transition-colors duration-200 hover:border-brand hover:bg-brand-light has-[:checked]:border-brand has-[:checked]:bg-brand-light has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand"
             >
               <input
                 type="radio"
@@ -384,7 +384,7 @@ function BestCard({ rec }: { rec: Recommendation }) {
 
       <FactorBreakdown factors={rec.factors} />
 
-      <p className="rounded-lg border-l-4 border-brand bg-brand-light/60 px-4 py-3 text-sm text-brand-deep">{rec.reason}</p>
+      <p className="rounded-lg border-l-4 border-brand bg-brand-light px-4 py-3 text-sm text-brand-deep">{rec.reason}</p>
 
       {rec.scopeHint && (
         <div className="rounded-lg border border-engr/40 bg-engr/5 px-4 py-3 text-sm">

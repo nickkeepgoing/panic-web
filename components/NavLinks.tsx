@@ -19,7 +19,7 @@ export function SideNav() {
           const on = isActive(pathname, n.href);
           return (
             <Link key={n.href} href={n.href} aria-current={on ? 'page' : undefined}
-              className={`flex min-h-[48px] items-center gap-3 rounded-xl px-3 hover:bg-hover ${on ? 'font-semibold text-ink' : 'text-ink/80'}`}>
+              className={`flex min-h-[48px] items-center gap-3 rounded-xl px-3 hover:bg-hover ${on ? 'font-semibold text-ink' : 'text-ink'}`}>
               <span className={on ? 'text-brand' : 'text-muted'}><Icon name={n.icon} filled={on && FILLABLE.includes(n.icon)} /></span>
               {n.label}
             </Link>

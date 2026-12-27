@@ -265,9 +265,9 @@ export function CareerQuizFlow({ careers, projects, initialSessionId }: Props) {
             {question.options.map((opt) => (
               <label
                 key={opt.id}
-                className={`flex cursor-pointer items-start gap-4 rounded-card border p-4 transition-all duration-150 hover:border-brand hover:bg-brand-light/30 ${
+                className={`flex cursor-pointer items-start gap-4 rounded-card border p-4 transition-all duration-150 hover:border-brand hover:bg-brand-light ${
                   chosen === opt.id
-                    ? 'border-brand bg-brand-light/40 shadow-lift'
+                    ? 'border-brand bg-brand-light shadow-lift'
                     : 'border-line bg-surface'
                 }`}
               >
