@@ -39,19 +39,22 @@ export async function POST(request: Request) {
 
   let picks: { project: Project; reason: string }[] = [];
   let ai = false;
+  let noMatch = false; // AI ตอบแล้วว่าไม่มีเรื่องที่ตรง ต่างจาก AI ใช้งานไม่ได้
   if (list.length > 0) {
     const catalog = list
       .map((p, i) => `${i + 1}. ${p.title} | ${p.summary || '-'} | ${p.category} | ${budgetLabel(p.budget_min, p.budget_max)} | ${p.duration_weeks} สัปดาห์ | ${p.difficulty}`)
       .join('\n');
-    const raw = await askLlm(SYSTEM, `รายการโครงงาน:\n${catalog}\n\nข้อความของนักเรียน:\n${JSON.stringify(text)}`);
+    const raw = await askLlm(SYSTEM, `${relaxed ? 'ไม่มีเรื่องใดอยู่ในงบและเวลาที่นักเรียนบอก รายการนี้เป็นเรื่องใกล้เคียง ให้บอกด้วยว่าเกินตรงไหน\n' : ''}รายการโครงงาน:\n${catalog}\n\nข้อความของนักเรียน:\n${JSON.stringify(text)}`);
     if (raw) {
       try {
         picks = readPicks(raw, list.length).map((r) => ({ project: list[r.index], reason: r.reason }));
-        ai = picks.length > 0;
+        ai = true;
+        noMatch = picks.length === 0;
       } catch { /* AI ตอบผิดรูปแบบ ใช้ทางสำรองด้านล่าง */ }
     }
-    if (!ai) picks = list.slice(0, 3).map((p) => ({ project: p, reason: plainReason(text, p) }));
+    // ไม่มีเรื่องที่ตรงก็บอกตรง ๆ ไม่ยัดเรื่องอื่นให้ ยกเว้นรายการใกล้เคียงที่หน้าเว็บบอกอยู่แล้วว่าเกินเงื่อนไข
+    if (!ai || (noMatch && relaxed)) picks = list.slice(0, 3).map((p) => ({ project: p, reason: plainReason(text, p) }));
   }
 
-  return NextResponse.json({ ai, relaxed, limits, picks });
+  return NextResponse.json({ ai, noMatch, relaxed, limits, picks });
 }

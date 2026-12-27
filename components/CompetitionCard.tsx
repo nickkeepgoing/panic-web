@@ -50,7 +50,7 @@ export function CompetitionCard({ competition }: { competition: Competition }) {
         )}
         <span
           className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-medium ${
-            closed ? 'bg-ink/70 text-white' : urgent ? 'bg-alert text-white' : 'bg-white/90 text-brand-deep'
+            closed ? 'bg-black/70 text-white' : urgent ? 'bg-alert text-white' : 'bg-white/90 text-brand-deep'
           }`}
         >
           {badge}

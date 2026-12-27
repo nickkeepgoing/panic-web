@@ -122,7 +122,7 @@ function MonthGrid({
 
       <div className="grid grid-cols-7">
         {cells.map((d, i) => {
-          if (d == null) return <div key={i} className="aspect-square border-b border-r border-line/60" />;
+          if (d == null) return <div key={i} className="aspect-square border-b border-r border-line" />;
 
           const k = keyOf(y, m, d);
           const events = byDay.get(k);
@@ -132,7 +132,7 @@ function MonthGrid({
             <div
               key={i}
               title={events?.map((e) => e.name).join(', ')}
-              className={`relative flex aspect-square flex-col gap-1 border-b border-r border-line/60 p-1.5 ${
+              className={`relative flex aspect-square flex-col gap-1 border-b border-r border-line p-1.5 ${
                 events ? 'bg-brand-light' : ''
               }`}
             >

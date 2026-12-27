@@ -91,7 +91,7 @@ export function plainReason(text: string, p: Project) {
 export function readPicks(raw: string, count: number): { index: number; reason: string }[] {
   const json = JSON.parse(raw.replace(/```json|```/g, '').trim());
   const rows = Array.isArray(json) ? json : json?.picks;
-  if (!Array.isArray(rows)) return [];
+  if (!Array.isArray(rows)) throw new Error('AI ตอบผิดรูปแบบ');
   const seen = new Set<number>();
   const out: { index: number; reason: string }[] = [];
   for (const r of rows) {
@@ -101,5 +101,7 @@ export function readPicks(raw: string, count: number): { index: number; reason: 
     seen.add(index);
     out.push({ index, reason });
   }
+  // มีคำตอบแต่ใช้ไม่ได้สักข้อ ไม่ใช่ "ไม่มีเรื่องที่ตรง"
+  if (rows.length > 0 && out.length === 0) throw new Error('AI ตอบเลขที่ไม่มีในรายการ');
   return out.slice(0, 3);
 }

@@ -8,7 +8,7 @@ import { ASK_MAX_CHARS } from '@/lib/ask';
 import type { Limits } from '@/lib/fit';
 import { gradeLabel, type Project } from '@/lib/types';
 
-type Result = { ai: boolean; relaxed: boolean; limits: Limits; picks: { project: Project; reason: string }[] };
+type Result = { ai: boolean; noMatch: boolean; relaxed: boolean; limits: Limits; picks: { project: Project; reason: string }[] };
 
 const EXAMPLES = [
   'มีงบ 500 บาท สนใจเรื่องสุขภาพ อยู่ ม.5',
@@ -123,7 +123,7 @@ function Results({ result }: { result: Result }) {
 
   return (
     <section className="flex flex-col gap-5">
-      <h2 className="flex items-center gap-3 font-display text-lg font-semibold text-ink"><Avatar />โครงงานที่เลือกให้</h2>
+      <h2 className="flex items-center gap-3 font-display text-lg font-semibold text-ink"><Avatar />{result.picks.length ? 'โครงงานที่เลือกให้' : 'ยังไม่เจอเรื่องที่ตรง'}</h2>
       <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
         <span>ระบบอ่านเงื่อนไขได้ว่า</span>
         {chips.map((c) => <span key={c} className="rounded-md border border-line bg-surface px-2.5 py-1">{c}</span>)}
@@ -141,7 +141,7 @@ function Results({ result }: { result: Result }) {
       )}
 
       {result.picks.length === 0 ? (
-        <p className="text-muted">ยังไม่มีโครงงานสำหรับชั้นเรียนนี้ <Link href="/projects" className="text-brand-deep underline">ดูคลังทั้งหมด</Link></p>
+        <p className="text-muted">{result.noMatch ? 'ในคลังยังไม่มีโครงงานที่ตรงกับที่พิมพ์มา ลองบอกเรื่องที่สนใจแบบกว้างขึ้น เช่น เทคโนโลยี สุขภาพ' : 'ยังไม่มีโครงงานสำหรับชั้นเรียนนี้'} <Link href="/projects" className="text-brand-deep underline">ดูคลังทั้งหมด</Link></p>
       ) : (
         <ol className="flex flex-col gap-6">
           {result.picks.map(({ project, reason }) => (
