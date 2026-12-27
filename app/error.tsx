@@ -23,7 +23,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       <div className="mt-5 flex flex-wrap justify-center gap-2">
         <button
           onClick={reset}
-          className="rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-deep"
+          className="rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-press"
         >
           ลองใหม่
         </button>

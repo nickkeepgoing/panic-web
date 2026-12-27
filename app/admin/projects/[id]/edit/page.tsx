@@ -109,7 +109,7 @@ export default async function EditProject({ params }: { params: { id: string } }
         </label>
 
         <div className="flex gap-3">
-          <button className="rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-deep">
+          <button className="rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-press">
             บันทึกการแก้ไข
           </button>
           <a href="/admin/projects" className="rounded-lg border border-line px-5 py-2.5 text-sm text-muted hover:border-brand hover:text-brand-deep">

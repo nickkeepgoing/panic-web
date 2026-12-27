@@ -3,12 +3,12 @@
 import { useEffect, useState } from 'react';
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(true); // SSR default matches html class="dark"
+  const [dark, setDark] = useState(false); // SSR เริ่มที่โหมดสว่าง
 
   useEffect(() => {
-    // อ่านค่าที่บันทึกไว้ ถ้าไม่มีใช้ dark เป็น default
+    // อ่านค่าที่บันทึกไว้ ถ้าไม่มีใช้โหมดสว่าง
     const saved = localStorage.getItem('panic_theme');
-    const isDark = saved ? saved === 'dark' : true;
+    const isDark = saved === 'dark';
     setDark(isDark);
     document.documentElement.classList.toggle('dark', isDark);
   }, []);
@@ -24,8 +24,8 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={dark ? 'เปลี่ยนเป็น Light mode' : 'เปลี่ยนเป็น Dark mode'}
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted transition-colors duration-200 hover:bg-brand-light hover:text-brand-deep"
+      aria-label={dark ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด'}
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink hover:bg-hover"
     >
       {dark ? (
         // Sun icon — switch to light

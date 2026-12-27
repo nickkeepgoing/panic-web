@@ -39,7 +39,7 @@ export default async function AdminQueue() {
                 <form action={setProjectStatus}>
                   <input type="hidden" name="id" value={p.id} />
                   <input type="hidden" name="status" value="published" />
-                  <button className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-deep">
+                  <button className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-press">
                     อนุมัติและเผยแพร่
                   </button>
                 </form>

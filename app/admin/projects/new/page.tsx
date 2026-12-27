@@ -72,7 +72,7 @@ export default async function NewProject() {
           เผยแพร่ทันที (ไม่ติ๊กจะบันทึกเป็นร่าง)
         </label>
 
-        <button className="w-fit rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-deep">
+        <button className="w-fit rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-press">
           บันทึกโครงงาน
         </button>
       </form>

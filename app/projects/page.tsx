@@ -55,16 +55,6 @@ export default async function BrowsePage({ searchParams }: { searchParams: Searc
 
   return (
     <div className="flex flex-col gap-6">
-      <Link
-        href="/"
-        className="inline-flex w-fit items-center gap-1.5 text-sm text-muted transition-colors duration-200 hover:text-brand-deep"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M15 18l-6-6 6-6" />
-        </svg>
-        กลับหน้าแรก
-      </Link>
-
       <div className="flex flex-wrap items-baseline gap-3">
         <h1 className="font-display text-3xl font-bold text-ink">คลังโครงงาน</h1>
         <p className="text-muted">
@@ -90,13 +80,13 @@ export default async function BrowsePage({ searchParams }: { searchParams: Searc
           maxLength={80}
           aria-label="ค้นหาโครงงาน"
           placeholder="ค้นหา เช่น น้ำ ขยะ ภาษามือ"
-          className="min-h-[48px] min-w-0 flex-1 rounded-lg border border-line bg-surface px-4 text-base text-ink outline-none focus:border-brand"
+          className="min-h-[48px] min-w-0 flex-1 rounded-full border border-line bg-surface px-5 text-base text-ink outline-none focus:border-brand"
         />
-        <button type="submit" className="min-h-[48px] shrink-0 rounded-lg bg-brand px-5 font-medium text-white hover:bg-brand-deep">ค้นหา</button>
+        <button type="submit" className="min-h-[48px] shrink-0 rounded-full bg-brand px-5 font-medium text-white hover:bg-brand-press">ค้นหา</button>
       </form>
 
       {/* หมวดหมู่แยกออกมาเป็นแถวใหญ่ เพราะเป็นตัวกรองที่คนใช้บ่อยที่สุด */}
-      <div className="flex flex-wrap gap-2">
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
         {categories.map((name) => {
           const c = categoryStyle(name);
           const active = searchParams.cat === name;
@@ -104,7 +94,7 @@ export default async function BrowsePage({ searchParams }: { searchParams: Searc
             <Link
               key={name}
               href={buildHref(searchParams, 'cat', name)}
-              className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
+              className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-4 text-sm ${
                 active ? `${c.ring} ${c.bg} ${c.text} font-medium` : 'border-line bg-surface text-muted hover:border-brand'
               }`}
             >
@@ -115,7 +105,9 @@ export default async function BrowsePage({ searchParams }: { searchParams: Searc
         })}
       </div>
 
-      <div className="grid gap-5 rounded-card border border-line bg-surface p-5 sm:grid-cols-3">
+      <details open={Boolean(grade || budget || searchParams.level)} className="rounded-card border border-line bg-surface">
+        <summary className="min-h-[48px] cursor-pointer px-4 py-3 font-medium text-ink">ชั้นเรียน ความยาก และงบ</summary>
+        <div className="grid gap-5 px-4 pb-4 sm:grid-cols-3">
         <FilterGroup label="ระดับชั้น">
           {GRADE_FILTERS.map((g) => (
             <Pill key={g.key} active={searchParams.grade === g.key} href={buildHref(searchParams, 'grade', g.key)}>
@@ -137,18 +129,19 @@ export default async function BrowsePage({ searchParams }: { searchParams: Searc
             </Pill>
           ))}
         </FilterGroup>
-      </div>
+        </div>
+      </details>
 
       {projects.length === 0 ? (
         <div className="rounded-card border-2 border-dashed border-line bg-surface p-10 text-center">
           <p className="font-display text-lg text-ink">ไม่มีโครงงานที่ตรงกับเงื่อนไขนี้</p>
           <p className="mt-1 text-sm text-muted">ลองใช้คำค้นสั้นลง หรือเอาตัวกรองงบประมาณออก</p>
-          <Link href="/projects" className="mt-4 inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-deep">
+          <Link href="/projects" className="mt-4 inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-press">
             ล้างตัวกรองทั้งหมด
           </Link>
         </div>
       ) : (
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {/* ชื่อโครงงานในการ์ดเป็น h3 หัวข้อระดับ h2 นี้จึงกันไม่ให้ลำดับหัวข้อกระโดดข้าม */}
           <h2 className="sr-only">ผลการค้นหา</h2>
           {projects.map((p) => (
@@ -173,7 +166,7 @@ function Pill({ active, href, children }: { active: boolean; href: string; child
   return (
     <Link
       href={href}
-      className={`rounded-lg border px-3 py-1.5 text-sm ${
+      className={`inline-flex min-h-[44px] items-center gap-1 rounded-full border px-4 text-sm ${
         active ? 'border-brand bg-brand text-white' : 'border-line bg-surface text-muted hover:border-brand hover:text-brand-deep'
       }`}
     >

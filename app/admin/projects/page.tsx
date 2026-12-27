@@ -27,7 +27,7 @@ export default async function AdminProjects() {
         >
           นำเข้าจาก CSV
         </Link>
-        <Link href="/admin/projects/new" className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-deep">
+        <Link href="/admin/projects/new" className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-press">
           เพิ่มโครงงาน
         </Link>
       </div>

@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
 import { IBM_Plex_Sans_Thai, Bai_Jamjuree } from 'next/font/google';
-import Link from 'next/link';
 import { SiteNav } from '@/components/SiteNav';
-import { ThemeToggle } from '@/components/ThemeToggle';
-import { NAV } from '@/lib/nav';
+import { BottomNav, SideNav } from '@/components/NavLinks';
 import { getSiteSettings } from '@/lib/site-settings';
 import './globals.css';
 
@@ -31,13 +29,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const settings = await getSiteSettings();
 
   return (
-    <html lang="th" className={`${body.variable} ${display.variable} dark`}>
+    <html lang="th" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         {/* ป้องกัน flash of wrong theme: รันก่อน paint */}
         <script dangerouslySetInnerHTML={{ __html:
           `try{var t=localStorage.getItem('panic_theme');` +
-          `document.documentElement.classList.toggle('dark',t?t==='dark':true)}` +
-          `catch(e){document.documentElement.classList.add('dark')}`
+          `document.documentElement.classList.toggle('dark',t==='dark')}catch(e){}`
         }} />
       </head>
       <body className="font-sans">
@@ -48,43 +45,28 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           ข้ามไปยังเนื้อหาหลัก
         </a>
 
-        <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
+        <header className="sticky top-0 z-30 border-b border-line bg-surface">
           <SiteNav />
         </header>
 
-        <main id="content" className="mx-auto max-w-6xl px-5 py-10">{children}</main>
+        <div className="mx-auto flex max-w-6xl gap-8 px-4 py-4 pb-24 sm:py-6 lg:pb-10">
+          <SideNav />
+          <div className="min-w-0 flex-1">
+            <main id="content">{children}</main>
 
-        <footer className="mt-16 border-t border-line bg-surface">
-          <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:gap-10">
-            <div className="flex max-w-md flex-col gap-2">
-              <p className="text-sm text-muted">
-                {settings.footer_tagline}
-              </p>
+            <footer className="mt-12 border-t border-line pt-5 text-sm text-muted">
+              <p>{settings.footer_tagline}</p>
               {settings.footer_author && (
-                <p className="text-xs text-muted">
-                  จัดทำโดย <span className="font-medium text-ink">{settings.footer_author}</span>
-                  {settings.footer_school && ` · ${settings.footer_school}`}
+                <p>
+                  จัดทำโดย {settings.footer_author}
+                  {settings.footer_school && ` ${settings.footer_school}`}
                 </p>
               )}
-              {settings.footer_powered_by && (
-                <p className="text-xs text-muted">
-                  Powered by <span className="font-medium text-ink">{settings.footer_powered_by}</span>
-                </p>
-              )}
-            </div>
-            <nav className="flex flex-col gap-1 text-sm sm:ml-auto">
-              {NAV.map((n) => (
-                <Link
-                  key={n.href}
-                  href={n.href}
-                  className="inline-flex min-h-[44px] items-center text-muted transition-colors duration-200 hover:text-brand-deep"
-                >
-                  {n.label}
-                </Link>
-              ))}
-            </nav>
+              {settings.footer_powered_by && <p>Powered by {settings.footer_powered_by}</p>}
+            </footer>
           </div>
-        </footer>
+        </div>
+        <BottomNav />
       </body>
     </html>
   );

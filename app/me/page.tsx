@@ -98,7 +98,7 @@ export default async function MePage() {
             <span className="text-muted">โรงเรียน</span>
             <input name="school_name" defaultValue={profile.school_name ?? ''} placeholder="ชื่อโรงเรียน (ไม่บังคับ)" className={input} />
           </label>
-          <button className="w-fit rounded-lg bg-brand px-5 py-2 text-sm font-medium text-white hover:bg-brand-deep">
+          <button className="w-fit rounded-lg bg-brand px-5 py-2 text-sm font-medium text-white hover:bg-brand-press">
             บันทึก
           </button>
         </form>
@@ -153,6 +153,10 @@ export default async function MePage() {
           </ul>
         )}
       </section>
+
+      <form action="/auth/signout" method="post">
+        <button type="submit" className="min-h-[48px] w-full rounded-lg border border-line bg-surface font-medium text-ink hover:bg-hover sm:w-auto sm:px-6">ออกจากระบบ</button>
+      </form>
     </div>
   );
 }

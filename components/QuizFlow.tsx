@@ -45,7 +45,7 @@ export function QuizFlow({ projects }: { projects: Project[] }) {
           <button
             type="button"
             onClick={() => setStarted(true)}
-            className="rounded-lg bg-brand px-10 py-3.5 font-display text-lg font-semibold text-white hover:bg-brand-deep"
+            className="rounded-lg bg-brand px-10 py-3.5 font-display text-lg font-semibold text-white hover:bg-brand-press"
           >
             เริ่มทำแบบทดสอบ
           </button>
@@ -182,7 +182,7 @@ export function QuizFlow({ projects }: { projects: Project[] }) {
         )}
         <button
           type="submit"
-          className="ml-auto inline-flex min-h-[44px] items-center rounded-lg bg-brand px-6 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-deep"
+          className="ml-auto inline-flex min-h-[44px] items-center rounded-lg bg-brand px-6 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-press"
         >
           {step + 1 === QUIZ.length ? 'ดูผลลัพธ์' : 'ข้อถัดไป'}
         </button>
@@ -294,7 +294,7 @@ function QuizResult({
         >
           ทำแบบทดสอบใหม่
         </button>
-        <Link href="/projects" className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-deep">
+        <Link href="/projects" className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-press">
           ไล่ดูคลังทั้งหมด
         </Link>
       </div>
@@ -401,7 +401,7 @@ function BestCard({ rec }: { rec: Recommendation }) {
 
       <Link
         href={`/projects/${p.slug}`}
-        className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-brand px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-deep sm:w-fit"
+        className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-brand px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-brand-press sm:w-fit"
       >
         ดูรายละเอียดโครงงาน
       </Link>
@@ -428,7 +428,7 @@ function OtherCard({ rec }: { rec: Recommendation }) {
             sizes="96px"
           />
         ) : (
-          <span className="block h-full w-full bg-gradient-to-br from-brand to-brand-deep" aria-hidden />
+          <span className="block h-full w-full bg-gradient-to-br from-brand to-brand-press" aria-hidden />
         )}
         <span className="absolute left-1.5 top-1.5 rounded-md bg-white/95 px-1.5 py-0.5 text-xs font-bold text-brand-deep shadow-sm">
           {rec.overall}%

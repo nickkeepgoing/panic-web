@@ -29,7 +29,7 @@ function SubmitButton({ label }: { label: string }) {
   return (
     <button
       disabled={pending}
-      className="w-fit rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-deep disabled:opacity-60"
+      className="w-fit rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-press disabled:opacity-60"
     >
       {pending ? 'กำลังบันทึก…' : label}
     </button>

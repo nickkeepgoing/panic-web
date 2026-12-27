@@ -23,7 +23,7 @@ export default async function AdminOverview() {
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="font-display text-2xl font-semibold text-ink">ภาพรวมระบบ</h1>
         <div className="ml-auto flex gap-2">
-          <Link href="/admin/projects/new" className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-deep">
+          <Link href="/admin/projects/new" className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-press">
             เพิ่มโครงงาน
           </Link>
           <Link href="/admin/competitions" className="rounded-lg border border-brand px-4 py-2 text-sm text-brand-deep hover:bg-brand-light">

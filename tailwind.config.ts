@@ -12,18 +12,19 @@ const config: Config = {
         ink:     'var(--color-ink)',
         muted:   'var(--color-muted)',
         line:    'var(--color-line)',
+        hover:   'var(--color-hover)',
 
         // ─── Brand ───────────────────────────────────────────────────
-        brand: { DEFAULT: '#E03578', deep: '#C22367', light: 'var(--color-brand-light)' },
+        brand: { DEFAULT: '#D62A6E', deep: 'var(--color-brand-deep)', press: '#B51C5B', light: 'var(--color-brand-light)' },
 
         // ─── Category colors (vibrant, readable on both modes) ───────
         sci:    '#7C5FFF',
-        tech:   '#22A6D4',
-        engr:   '#E07800',
-        envi:   '#18A870',
-        soci:   '#C844B0',
+        tech:   '#0B7FAB',
+        engr:   '#BF5F00',
+        envi:   '#0E8558',
+        soci:   '#B0369A',
         health: '#E63946',
-        agri:   '#65A30D',
+        agri:   '#4D7C0F',
         arts:   '#8B5CF6',
 
         alert: '#F04455',
@@ -32,7 +33,7 @@ const config: Config = {
         sans:    ['var(--font-body)', 'system-ui', 'sans-serif'],
         display: ['var(--font-display)', 'var(--font-body)', 'sans-serif'],
       },
-      borderRadius: { card: '14px' },
+      borderRadius: { card: '12px' },
       boxShadow: {
         lift: 'var(--shadow-lift)',
       },

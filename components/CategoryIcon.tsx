@@ -50,8 +50,8 @@ export function CategoryIcon({ name, className = 'h-8 w-8' }: Props) {
       // Leaf with stem — environment
       return (
         <svg {...shared}>
-          <path d="M17 8C8 10 5.9 16.17 3.82 19.17a2.5 2.5 0 003.36 3.43C10.17 20.5 17 19 17 8z" />
-          <path d="M17 8c1.5 2.5 2 5 1.5 8M5 18l4-4" />
+          <path d="M20 4C10 4 5 8.5 5 14.5c0 1.6.5 3 1.3 4 1 .9 2.4 1.5 4.2 1.5C17 20 20 13.5 20 4z" />
+          <path d="M3.5 21.5C6 16 10 12 15 9.5" />
         </svg>
       );
 
