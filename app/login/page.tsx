@@ -8,7 +8,7 @@ export default function LoginPage({ searchParams }: { searchParams: { next?: str
         <h1 className="font-display text-3xl font-bold text-ink">เข้าใช้งาน</h1>
         <p className="text-muted">
           ไล่ดูโครงงานไม่ต้องเข้าสู่ระบบ แต่ถ้าจะบันทึกไว้ดูทีหลัง เก็บความคืบหน้า
-          หรือรับแจ้งเตือนก่อนปิดรับสมัคร ต้องมีบัญชีก่อน
+          หรือติดตามวันปิดรับสมัครของกิจกรรม ต้องมีบัญชีก่อน
         </p>
       </div>
       {hasSupabase ? (

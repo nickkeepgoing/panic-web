@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { FollowButton } from '@/components/FollowButton';
 import { daysLeft, type Competition } from '@/lib/types';
 
 /**
@@ -76,6 +77,7 @@ export function CompetitionCard({ competition }: { competition: Competition }) {
             <span className="sr-only"> (เปิดในแท็บใหม่)</span>
           </a>
         )}
+        {!closed && <FollowButton competitionId={competition.id} />}
       </div>
     </article>
   );

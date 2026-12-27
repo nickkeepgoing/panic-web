@@ -20,7 +20,7 @@ export function ProjectCard({ project }: { project: Project }) {
             className="object-cover transition-transform duration-300 group-hover:scale-105"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
-          <span className={`absolute left-3 top-3 rounded-md px-2 py-0.5 text-xs font-medium ${c.bg} ${c.text}`}>
+          <span className={`absolute left-3 top-3 rounded-md px-2 py-0.5 text-xs font-medium bg-surface ${c.text}`}>
             {project.category}
           </span>
         </div>
@@ -32,7 +32,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col gap-2 p-5">
         {!project.cover_url && (
-          <span className={`w-fit rounded-md px-2 py-0.5 text-xs font-medium ${c.bg} ${c.text}`}>
+          <span className={`w-fit rounded-md px-2 py-0.5 text-xs font-medium bg-surface ${c.text}`}>
             {project.category}
           </span>
         )}

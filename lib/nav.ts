@@ -5,6 +5,7 @@
  */
 export const NAV = [
   { href: '/projects', label: 'คลังโครงงาน' },
+  { href: '/ask', label: 'AI ช่วยเลือก' },
   { href: '/quiz', label: 'แบบทดสอบ' },
   { href: '/career', label: 'ค้นหาอาชีพ' },
   { href: '/calendar', label: 'ปฏิทินกิจกรรม' },

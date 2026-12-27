@@ -253,7 +253,7 @@ export function CareerQuizFlow({ careers, projects, initialSessionId }: Props) {
           <legend
             ref={headingRef}
             tabIndex={-1}
-            className="font-display text-xl font-bold text-ink focus:outline-none sm:text-2xl"
+            className="mb-3 font-display text-xl font-bold leading-snug text-ink focus:outline-none sm:text-2xl"
           >
             {question.question}
           </legend>

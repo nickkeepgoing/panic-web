@@ -3,13 +3,15 @@ import { getProjects } from '@/lib/data';
 import { ProjectCard } from '@/components/ProjectCard';
 import { categoryStyle } from '@/lib/categories';
 import { DIFFICULTY_TH } from '@/lib/types';
+import { fitsLimits } from '@/lib/fit';
+import { TAG_LABELS, type TagSlug } from '@/lib/quiz';
 
 export const revalidate = 60;
 
 const GRADE_FILTERS = [
-  { key: 'primary', label: 'ประถม', sub: 'ป.4–ป.6', range: [4, 6] },
-  { key: 'lower', label: 'มัธยมต้น', sub: 'ม.1–ม.3', range: [7, 9] },
-  { key: 'upper', label: 'มัธยมปลาย', sub: 'ม.4–ม.6', range: [10, 12] },
+  { key: 'primary', label: 'ประถม', sub: 'ป.4–ป.6', range: [4, 6] as [number, number] },
+  { key: 'lower', label: 'มัธยมต้น', sub: 'ม.1–ม.3', range: [7, 9] as [number, number] },
+  { key: 'upper', label: 'มัธยมปลาย', sub: 'ม.4–ม.6', range: [10, 12] as [number, number] },
 ] as const;
 
 const BUDGET_FILTERS = [
@@ -18,7 +20,7 @@ const BUDGET_FILTERS = [
   { key: '1500', label: 'ไม่เกิน 1,500 บาท', max: 1500 },
 ] as const;
 
-type Search = { grade?: string; budget?: string; level?: string; cat?: string };
+type Search = { q?: string; grade?: string; budget?: string; level?: string; cat?: string };
 
 function buildHref(current: Search, key: keyof Search, value: string) {
   const next: Search = { ...current };
@@ -34,12 +36,18 @@ export default async function BrowsePage({ searchParams }: { searchParams: Searc
 
   const grade = GRADE_FILTERS.find((g) => g.key === searchParams.grade);
   const budget = BUDGET_FILTERS.find((b) => b.key === searchParams.budget);
-  const filterCount = Object.keys(searchParams).length;
+  const q = String(searchParams.q ?? '').trim().slice(0, 80);
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const filterCount = Object.values(searchParams).filter(Boolean).length;
 
   // กรองด้วยเงื่อนไขตายตัวก่อนเสมอ ไม่ให้ขึ้นโครงงานที่ทำไม่ได้จริง
   const projects = all.filter((p) => {
-    if (grade && (p.grade_max < grade.range[0] || p.grade_min > grade.range[1])) return false;
-    if (budget && p.budget_min > budget.max) return false;
+    if (!fitsLimits(p, { grade: grade?.range, budgetMax: budget?.max })) return false;
+    if (words.length > 0) {
+      const tags = (p.tags ?? []).map((t) => TAG_LABELS[t as TagSlug] ?? '').join(' ');
+      const doc = `${p.title} ${p.summary} ${p.category} ${tags}`.toLowerCase();
+      if (!words.every((w) => doc.includes(w))) return false;
+    }
     if (searchParams.level && p.difficulty !== searchParams.level) return false;
     if (searchParams.cat && p.category !== searchParams.cat) return false;
     return true;
@@ -68,6 +76,24 @@ export default async function BrowsePage({ searchParams }: { searchParams: Searc
           </Link>
         )}
       </div>
+
+      {/* ค้นหาด้วย GET ใช้ได้แม้ JavaScript ยังโหลดไม่เสร็จ และแชร์ลิงก์ผลค้นหาได้ */}
+      <form action="/projects" className="flex gap-2" role="search">
+        {(['grade', 'budget', 'level', 'cat'] as const).map((k) =>
+          searchParams[k] ? <input key={k} type="hidden" name={k} value={searchParams[k]} /> : null,
+        )}
+        <input
+          type="search"
+          name="q"
+          defaultValue={q}
+          key={q}
+          maxLength={80}
+          aria-label="ค้นหาโครงงาน"
+          placeholder="ค้นหา เช่น น้ำ ขยะ ภาษามือ"
+          className="min-h-[48px] min-w-0 flex-1 rounded-lg border border-line bg-surface px-4 text-base text-ink outline-none focus:border-brand"
+        />
+        <button type="submit" className="min-h-[48px] shrink-0 rounded-lg bg-brand px-5 font-medium text-white hover:bg-brand-deep">ค้นหา</button>
+      </form>
 
       {/* หมวดหมู่แยกออกมาเป็นแถวใหญ่ เพราะเป็นตัวกรองที่คนใช้บ่อยที่สุด */}
       <div className="flex flex-wrap gap-2">
@@ -115,8 +141,8 @@ export default async function BrowsePage({ searchParams }: { searchParams: Searc
 
       {projects.length === 0 ? (
         <div className="rounded-card border-2 border-dashed border-line bg-surface p-10 text-center">
-          <p className="font-display text-lg text-ink">ไม่มีโครงงานที่ตรงกับตัวกรองนี้</p>
-          <p className="mt-1 text-sm text-muted">เอาตัวกรองงบประมาณออกก่อน มักจะเจอเพิ่มขึ้นมากที่สุด</p>
+          <p className="font-display text-lg text-ink">ไม่มีโครงงานที่ตรงกับเงื่อนไขนี้</p>
+          <p className="mt-1 text-sm text-muted">ลองใช้คำค้นสั้นลง หรือเอาตัวกรองงบประมาณออก</p>
           <Link href="/projects" className="mt-4 inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-deep">
             ล้างตัวกรองทั้งหมด
           </Link>

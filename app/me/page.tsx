@@ -35,10 +35,33 @@ export default async function MePage() {
     competitions: { id: string; name: string; organizer: string; close_at: string };
   }[];
 
+  // เตือนในเว็บ: กิจกรรมที่ติดตามและเหลือไม่เกิน 7 วัน คำนวณสดทุกครั้งที่เปิด
+  const dueSoon = followRows.filter((f) => {
+    const left = f.competitions ? daysLeft(f.competitions.close_at) : -1;
+    return !f.applied && left >= 0 && left <= 7;
+  });
+
   const input = 'w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink outline-none focus:border-brand';
 
   return (
     <div className="flex flex-col gap-10">
+      {dueSoon.length > 0 && (
+        <section className="rounded-card border border-alert/40 bg-surface p-5">
+          <h2 className="font-display text-lg font-semibold text-ink">ใกล้ปิดรับสมัคร</h2>
+          <ul className="mt-2 flex flex-col gap-1">
+            {dueSoon.map((f) => {
+              const left = daysLeft(f.competitions.close_at);
+              return (
+                <li key={f.competitions.id} className="text-ink">
+                  {f.competitions.name} <span className="text-alert">{left === 0 ? 'ปิดรับวันนี้' : `เหลือ ${left} วัน`}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <Link href="/calendar" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-medium text-brand-deep hover:underline">ไปหน้าปฏิทินเพื่อสมัคร</Link>
+        </section>
+      )}
+
       {/* Profile card */}
       <section className="flex flex-wrap items-center gap-4 rounded-card border border-line bg-surface p-6">
         <span className="grid h-14 w-14 place-items-center rounded-full bg-brand-light font-display text-xl text-brand-deep">
@@ -110,10 +133,10 @@ export default async function MePage() {
       <section className="flex flex-col gap-4">
         <h2 className="font-display text-xl font-medium text-ink">กิจกรรมที่ติดตาม</h2>
         {followRows.length === 0 ? (
-          <p className="text-sm text-muted">ยังไม่ได้ติดตามกิจกรรมไหน</p>
+          <p className="text-sm text-muted">ยังไม่ได้ติดตามกิจกรรมไหน กดติดตามได้จากหน้าปฏิทินกิจกรรม</p>
         ) : (
           <ul className="flex flex-col divide-y divide-line rounded-card border border-line bg-surface">
-            {followRows.map((f) => {
+            {followRows.filter((f) => f.competitions).map((f) => {
               const left = daysLeft(f.competitions.close_at);
               return (
                 <li key={f.competitions.id} className="flex flex-wrap items-baseline gap-x-4 p-5">
@@ -122,7 +145,7 @@ export default async function MePage() {
                     <span className="text-sm text-muted">{f.competitions.organizer}</span>
                   </span>
                   <span className={`text-sm ${left <= 7 ? 'text-alert' : 'text-muted'}`}>
-                    {f.applied ? 'สมัครแล้ว' : left <= 0 ? 'ปิดรับแล้ว' : `เหลือ ${left} วัน`}
+                    {f.applied ? 'สมัครแล้ว' : left < 0 ? 'ปิดรับแล้ว' : left === 0 ? 'ปิดรับวันนี้' : `เหลือ ${left} วัน`}
                   </span>
                 </li>
               );

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { browserClient } from '@/lib/supabase/browser';
+import { safeNext } from '@/lib/safe-next';
 
 type Mode = 'signin' | 'signup';
 
@@ -51,7 +52,7 @@ export function AuthForm({ next }: { next?: string }) {
       }
       await sb.from('profiles').upsert({ id: data.session.user.id, display_name: displayName.trim() });
       // Hard reload so SiteNav and all server components reflect new session
-      window.location.href = next ?? '/me';
+      window.location.href = safeNext(next);
       return;
     }
 
@@ -61,7 +62,7 @@ export function AuthForm({ next }: { next?: string }) {
       setError('อีเมลหรือรหัสผ่านไม่ถูกต้อง');
       return;
     }
-    window.location.href = next ?? '/me';
+    window.location.href = safeNext(next);
   }
 
   const field = 'w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-ink outline-none focus:border-brand';

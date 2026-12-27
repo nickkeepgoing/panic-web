@@ -157,7 +157,7 @@ export const QUIZ: QuizQuestion[] = [
     options: [
       { id: 'q10a', label: 'ไม่เกิน 2 สัปดาห์', filter: { weeksMax: 2 } },
       { id: 'q10b', label: 'ประมาณ 1 เดือน', filter: { weeksMax: 4 } },
-      { id: 'q10c', label: '2 เดือนขึ้นไป', filter: { weeksMax: 8 } },
+      { id: 'q10c', label: '2 เดือนขึ้นไป', filter: { weeksMax: 12 } },
       { id: 'q10d', label: 'ยังไม่มีกำหนด', filter: { weeksMax: 99 } },
     ],
   },

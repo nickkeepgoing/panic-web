@@ -6,6 +6,7 @@ import { CategoryIcon } from '@/components/CategoryIcon';
 import { CATEGORY_ORDER, categoryStyle } from '@/lib/categories';
 import { daysLeft } from '@/lib/types';
 import { CAREER_QUIZ } from '@/lib/career-quiz';
+import { getCareers } from '@/lib/career-data';
 
 export const revalidate = 60;
 
@@ -20,7 +21,7 @@ const btn = {
 };
 
 export default async function HomePage() {
-  const [projects, competitions] = await Promise.all([getProjects(), getCompetitions()]);
+  const [projects, competitions, careers] = await Promise.all([getProjects(), getCompetitions(), getCareers()]);
 
   const open     = competitions.filter((c) => daysLeft(c.close_at) >= 0);
   const soonest  = open.slice(0, 3);
@@ -51,7 +52,7 @@ export default async function HomePage() {
           <div className="flex flex-col items-start gap-7">
             <span className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-light px-3.5 py-1.5 text-sm text-brand-deep dark:border-white/10 dark:bg-white/5 dark:text-white/60">
               <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden />
-              สำหรับนักเรียน ป.1 – ม.6
+              สำหรับนักเรียน ป.4 – ม.6
             </span>
 
             <h1 className="font-display text-4xl font-bold leading-[1.15] tracking-tight text-ink sm:text-5xl lg:text-6xl dark:text-white">
@@ -64,8 +65,11 @@ export default async function HomePage() {
             </p>
 
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <Link href="/quiz" className={btn.solid}>
-                ทำแบบทดสอบหาโครงงาน
+              <Link href="/ask" className={btn.solid}>
+                ให้ AI ช่วยเลือก
+              </Link>
+              <Link href="/quiz" className={btn.ghost}>
+                ทำแบบทดสอบ
               </Link>
               <Link href="/projects" className={btn.ghost}>
                 เลือกดูเอง
@@ -140,7 +144,7 @@ export default async function HomePage() {
             </h2>
             <p className="max-w-md text-muted dark:text-white/60">
               ตอบ {CAREER_QUIZ.length} คำถามเกี่ยวกับสิ่งที่คุณทำและชอบ ระบบจะวิเคราะห์บุคลิก
-              แล้วแนะนำอาชีพที่เหมาะกับคุณจาก 28 สาขา
+              แล้วแนะนำอาชีพที่เหมาะกับคุณจาก {careers.length} อาชีพ
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <Link href="/career" className={btn.solid}>

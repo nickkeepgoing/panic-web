@@ -6,10 +6,12 @@
 //
 //   คะแนนรวม = ความสนใจ 30% + งบประมาณ 25% + เวลา 25% + ทักษะ 10% + ความยาก 10%
 //
-// ต่างจาก lib/match.ts เดิมตรงที่ "ไม่ตัด" โครงงานที่งบ/เวลาไม่พอทิ้ง แต่ให้คะแนน
-// ต่ำลงแล้วเสนอวิธีย่อขอบเขตแทน (ดู scopeHint) จึงไม่มีทางเจอหน้าว่างเปล่า
+// ทำงาน 2 ขั้น: (1) ตัดเรื่องที่เกินงบ เกินเวลา หรือไม่ตรงระดับชั้นออก (lib/fit.ts)
+// (2) ให้คะแนนเรื่องที่เหลือ ถ้าไม่เหลือเลยจะคืนเรื่องใกล้เคียงแยกไว้ใน near
+// พร้อมวิธีย่อขอบเขต (scopeHint) ไม่ปนกับเรื่องที่ผ่านเงื่อนไขจริง
 // ---------------------------------------------------------------------
 import { GRADE_RANGE, TAG_LABELS, type QuizProfile, type TagSlug } from './quiz';
+import { fitsGrade, fitsLimits } from './fit';
 import { DIFFICULTY_TH, budgetLabel, type Difficulty, type Project } from './types';
 
 export type FactorKey = 'interest' | 'budget' | 'time' | 'skill' | 'difficulty';
@@ -110,13 +112,25 @@ function score(profile: QuizProfile, p: Project): Recommendation {
   return { project: p, overall, factors, hits, reason: buildReason(profile, p, factors, hits), scopeHint: buildScopeHint(profile, p, factors) };
 }
 
-/** จัดอันดับโครงงานทั้งหมด — ไม่ตัดทิ้ง คืนเรียงจากคะแนนสูงสุด
+/** ตัดเรื่องที่เกินเงื่อนไขก่อน แล้วเรียงที่เหลือจากคะแนนสูงสุด
  *  เมื่อคะแนนเท่ากัน ให้โครงงานที่ถูกบันทึกมากกว่าได้อันดับสูงกว่า (popularity tiebreaker) */
-export function recommend(profile: QuizProfile, projects: Project[], limit = 6): Recommendation[] {
-  return projects
-    .map((p) => score(profile, p))
-    .sort((a, b) => b.overall - a.overall || (b.project.save_count ?? 0) - (a.project.save_count ?? 0))
-    .slice(0, limit);
+export function recommend(profile: QuizProfile, projects: Project[], limit = 6): { matches: Recommendation[]; near: Recommendation[] } {
+  const grade = GRADE_RANGE[profile.gradeBand];
+  const limits = { budgetMax: profile.budgetMax, weeksMax: profile.weeksMax, grade };
+  const rank = (list: Project[], n: number) =>
+    list
+      .map((p) => score(profile, p))
+      .sort((a, b) => b.overall - a.overall || (b.project.save_count ?? 0) - (a.project.save_count ?? 0))
+      .slice(0, n);
+
+  const matches = rank(projects.filter((p) => fitsLimits(p, limits)), limit);
+  if (matches.length > 0) return { matches, near: [] };
+  // เรื่องที่ยังอยู่ในงบขึ้นก่อน เพราะเวลายืดหรือย่องานได้ แต่เงินที่ไม่มีหาเพิ่มยาก
+  const inBudget = (r: Recommendation) => Number(r.project.budget_max <= profile.budgetMax);
+  const near = rank(projects.filter((p) => fitsGrade(p, grade)), projects.length)
+    .sort((a, b) => inBudget(b) - inBudget(a))
+    .slice(0, 3);
+  return { matches, near };
 }
 
 /** คำอธิบายเชิงพลวัต — อิงคำตอบจริง ไม่ใช่ข้อความสำเร็จรูป */
@@ -128,11 +142,11 @@ function buildReason(profile: QuizProfile, p: Project, f: Record<FactorKey, numb
     parts.push(`ตรงกับความสนใจด้าน${names}`);
   }
 
-  if (f.budget >= 90) parts.push(`อยู่ในงบที่ตั้งไว้ (${budgetLabel(p.budget_min, p.budget_max)})`);
+  if (p.budget_max <= profile.budgetMax) parts.push(`อยู่ในงบที่ตั้งไว้ (${budgetLabel(p.budget_min, p.budget_max)})`);
   else if (f.budget >= 60) parts.push(`ใช้งบราว ${budgetLabel(p.budget_min, p.budget_max)} ซึ่งใกล้เคียงกับที่มี`);
   else parts.push(`ใช้งบ ${budgetLabel(p.budget_min, p.budget_max)} ซึ่งเกินงบที่ตอบไว้`);
 
-  if (f.time >= 90) parts.push(`ทำเสร็จได้ใน ${p.duration_weeks} สัปดาห์ ทันเวลาที่มี`);
+  if (p.duration_weeks <= profile.weeksMax) parts.push(`ทำเสร็จได้ใน ${p.duration_weeks} สัปดาห์ ทันเวลาที่มี`);
   else parts.push(`ต้องใช้เวลาราว ${p.duration_weeks} สัปดาห์ มากกว่าที่ระบุไว้`);
 
   if (f.difficulty >= 85) parts.push(`ความยากระดับ${DIFFICULTY_TH[p.difficulty]} เหมาะกับระดับชั้น`);
@@ -147,7 +161,9 @@ function buildScopeHint(profile: QuizProfile, p: Project, f: Record<FactorKey, n
   if (f.time < 70 && profile.weeksMax < 99) {
     tips.push(`ทำเป็นเวอร์ชันเล็กก่อน เช่น ลดจำนวนการทดลองหรือฟีเจอร์ลง ให้จบใน ${profile.weeksMax} สัปดาห์`);
   }
-  if (f.budget < 70 && profile.budgetMax < 99999) {
+  if (p.budget_max > profile.budgetMax && profile.budgetMax === 0) {
+    tips.push('ถามครูหรือห้องแล็บว่ามีอุปกรณ์ให้ยืมไหม ก่อนตัดสินใจทำ');
+  } else if (f.budget < 70 && profile.budgetMax < 99999) {
     tips.push(`เลือกอุปกรณ์รุ่นประหยัดหรือใช้ของที่มีอยู่แล้ว เพื่อคุมงบไม่ให้เกิน ${profile.budgetMax.toLocaleString('th-TH')} บาท`);
   }
   return tips.length ? tips.join(' และ') : undefined;
@@ -185,7 +201,9 @@ export function demo(): void {
   assert(noInterest.factors.interest < cheapFast.factors.interest, 'ไม่ตรงความสนใจต้องได้คะแนนต่ำกว่า');
 
   const list = recommend(profile, [base({ budget_max: 800, duration_weeks: 3 }), base({ budget_max: 5000, duration_weeks: 12 })]);
-  assert(list[0].overall >= list[1].overall, 'ผลลัพธ์ต้องเรียงจากคะแนนมากไปน้อย');
+  assert(list.matches.length === 1 && list.matches[0].project.budget_max === 800, 'เรื่องที่เกินงบหรือเวลาต้องถูกตัดออก');
+  const none = recommend({ ...profile, budgetMax: 0 }, [base({ budget_max: 800 })]);
+  assert(none.matches.length === 0 && none.near.length === 1, 'ไม่มีเรื่องที่ผ่าน ต้องแยกไปไว้ใน near');
 
   console.log('recommend.demo ผ่านทุกข้อ ✓');
 }
